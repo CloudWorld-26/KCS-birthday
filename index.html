@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#250B19">
+  <title>Forever Begins With You &#10084;&#65039;</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23D96C91' d='M12 21S3 14.5 3 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 2.500C21 14.500 12 21 12 21z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+  <!-- Loading screen -->
+  <div id="loader" aria-label="Loading" role="status">
+    <svg class="loader-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S3 14.5 3 8.5A4.5 4.5 0 0 1 12 6a4.500 4.500 0 0 1 9 2.500C21 14.500 12 21 12 21z"/></svg>
+  </div>
+
+  <canvas id="ambient" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- SCENE 01: Welcome -->
+  <section id="welcome" aria-label="Welcome">
+    <div class="bokeh" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="welcome-stage">
+      <div class="intro-lines" aria-live="polite">
+        <p id="intro1" class="intro-line"></p>
+        <p id="intro2" class="intro-line"></p>
+      </div>
+      <div id="welcomeMain">
+        <h1 id="greeting"></h1>
+        <p id="welcomeSub" class="quote"></p>
+        <button id="openBtn" class="btn btn-glow" type="button">OPEN YOUR SURPRISE &#10084;&#65039;</button>
+      </div>
+    </div>
+    <footer id="welcomeFoot"></footer>
+  </section>
+
+  <div id="experience" inert>
+    <div id="progress" aria-hidden="true"><span></span></div>
+
+    <header class="topbar">
+      <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">&#9776;</button>
+      <nav id="nav" aria-label="Sections">
+        <a href="#memories">Memories</a>
+        <a href="#movies">Movies</a>
+        <a href="#story">Our Story</a>
+        <a href="#music">Our Song</a>
+        <a href="#letter">Letter</a>
+        <a href="#birthday">Surprise</a>
+      </nav>
+      <button id="sfxBtn" class="chip" type="button" aria-pressed="false">Effects: off</button>
+    </header>
+
+    <main>
+      <!-- SCENE 02: Gallery -->
+      <section id="memories" class="scene">
+        <header class="scene-head reveal">
+          <h2>Every Picture Holds A Piece Of My Heart</h2>
+          <p class="quote">These are not just photographs. They are moments I wish I could live again and again.</p>
+        </header>
+        <svg id="plane" class="plane" viewBox="0 0 64 64" aria-hidden="true"><path d="M2 30 62 4 44 58 30 40 62 4 22 36Z"/></svg>
+        <div id="gallery" class="gallery"></div>
+        <p class="gallery-hint">Tap a photo to open the memory</p>
+        <button id="flyBtn" class="btn" type="button">FLY THEM AGAIN &#129001;</button>
+      </section>
+
+      <!-- SCENE 03: Videos -->
+      <section id="movies" class="scene">
+        <header class="scene-head reveal">
+          <h2>Our Story, Through Your Eyes And Mine &#127916;</h2>
+          <p class="quote">Some memories are too precious to remain just photographs.</p>
+        </header>
+        <div id="videoGrid" class="video-grid"></div>
+      </section>
+
+      <!-- SCENE 04: Timeline -->
+      <section id="story" class="scene">
+        <header class="scene-head reveal">
+          <h2>From Two Hearts To One Beautiful Journey</h2>
+          <p class="quote">If I could write my favourite story, it would always be ours.</p>
+        </header>
+        <ol id="timeline" class="timeline"></ol>
+      </section>
+
+      <!-- SCENE 05: Music -->
+      <section id="music" class="scene">
+        <header class="scene-head reveal">
+          <h2>A Song That Reminds Me Of You</h2>
+        </header>
+        <div class="player glass reveal">
+          <div id="vinyl" class="vinyl" aria-hidden="true"><div class="vinyl-label">&#10084;</div></div>
+          <div class="player-body">
+            <h3 id="songTitle"></h3>
+            <p id="songArtist" class="muted"></p>
+            <input id="seek" class="range" type="range" min="0" max="1000" value="0" aria-label="Song progress">
+            <div class="times"><span id="curTime">0:00</span><span id="durTime">0:00</span></div>
+            <div class="controls">
+              <button id="prevBtn" class="ctl" type="button" aria-label="Previous song">&#9198;</button>
+              <button id="playBtn" class="ctl ctl-main" type="button" aria-label="Play">&#9654;</button>
+              <button id="nextBtn" class="ctl" type="button" aria-label="Next song">&#9197;</button>
+              <button id="muteBtn" class="ctl" type="button" aria-label="Mute">&#128266;</button>
+              <input id="volume" class="range volume" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Music volume">
+            </div>
+            <p id="audioError" class="error" role="alert" hidden>The song couldn't be loaded. Add it at <code></code>.</p>
+          </div>
+        </div>
+        <p class="quote center reveal">Close your eyes, listen to this song, and remember that someone loves you more than words can explain.</p>
+      </section>
+
+      <!-- SCENE 06: Letter -->
+      <section id="letter" class="scene">
+        <header class="scene-head reveal">
+          <h2>Words From My Heart To You</h2>
+        </header>
+        <div class="envelope-wrap reveal">
+          <div id="envelope" class="envelope" aria-hidden="true">
+            <div class="env-back"></div>
+            <div class="env-paper"></div>
+            <div class="env-front"></div>
+            <div class="env-flap"></div>
+            <div class="env-seal">&#10084;</div>
+          </div>
+          <button id="letterBtn" class="btn btn-glow" type="button" aria-controls="paper" aria-expanded="false">OPEN MY HEART &#10084;&#65039;</button>
+        </div>
+        <article id="paper" class="paper" hidden></article>
+      </section>
+
+      <!-- SCENE 07: Birthday -->
+      <section id="birthday" class="scene">
+        <div class="stars" aria-hidden="true"></div>
+        <header class="scene-head reveal">
+          <h2 class="happy">HAPPY BIRTHDAY</h2>
+          <p id="bdayName" class="happy-name"></p>
+          <p class="quote">You deserve every happiness this beautiful world has to offer.</p>
+        </header>
+
+        <div id="cake" class="cake reveal" role="img" aria-label="Three layer birthday cake with lit candles">
+          <div class="candles">
+            <span class="candle"><b></b></span><span class="candle"><b></b></span><span class="candle"><b></b></span><span class="candle"><b></b></span><span class="candle"><b></b></span>
+          </div>
+          <div class="tier tier-1"></div>
+          <div class="tier tier-2"></div>
+          <div class="tier tier-3"></div>
+          <div class="plate"></div>
+        </div>
+
+        <button id="wishBtn" class="btn btn-glow" type="button">MAKE A WISH, MY LOVE &#10084;&#65039;</button>
+
+        <div id="finale" class="finale glass" aria-live="polite" hidden>
+          <p id="bdayShort" class="script-big"></p>
+          <div id="finalMsg"></div>
+          <button id="replayBtn" class="btn" type="button">REPLAY OUR LOVE STORY &#10084;&#65039;</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mini player and back to top -->
+    <button id="miniPlay" class="fab fab-left" type="button" aria-label="Play music">&#9835;</button>
+    <button id="topBtn" class="fab fab-right" type="button" aria-label="Back to top">&#8593;</button>
+  </div>
+
+  <!-- Photo lightbox -->
+  <dialog id="lightbox" aria-label="Photo viewer">
+    <button class="lb-btn lb-close" type="button" aria-label="Close">&#10005;</button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Previous photo">&#8249;</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption><small id="lbCount"></small></figure>
+    <button class="lb-btn lb-next" type="button" aria-label="Next photo">&#8250;</button>
+  </dialog>
+
+  <audio id="audio" preload="metadata"></audio>
+  <noscript><p class="noscript">Please turn on JavaScript to open your surprise &#10084;&#65039;</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
