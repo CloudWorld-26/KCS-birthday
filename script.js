@@ -36,7 +36,7 @@ const birthdayConfig = {
   // For Google Drive videos, paste the full share link — it will be embedded automatically.
   videos: [
     { src: "https://drive.google.com/file/d/1J3aUD5l9KwTxp-LKYfBnOfpVBT2q5bQ7/view?usp=sharing", poster: "", caption: "Little moments, endless happiness." },
-    { src: "https://drive.google.com/file/d/1hQ0waru5Ut37NLui3skN0tKpv1G5gcBJ/view?usp=sharing", poster: "", caption: "One of Birthday Memories." }
+    { src: "https://drive.google.com/file/d/1GVcSYg-MMkH7Io_ysCGxDJ1oKSzodr9S/view?usp=sharing", poster: "", caption: "One of Birthday Memories." }
   ],
 
   // photo is optional. date can be any text, e.g. "14 February 2022".
